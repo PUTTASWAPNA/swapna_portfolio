@@ -1,0 +1,156 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  body {
+    overflow-x: hidden;
+    transition: background-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+      color 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+/* Refined Silicon Valley AI glassmorphism surfaces (never used directly over WebGL canvas) */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 20px 50px -28px rgba(15, 23, 42, 0.14);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.dark .glass-panel {
+  background: linear-gradient(
+    145deg,
+    rgba(11, 17, 36, 0.72) 0%,
+    rgba(6, 10, 22, 0.62) 100%
+  );
+  border: 1px solid rgba(148, 163, 255, 0.11);
+  box-shadow: 0 24px 64px -32px rgba(2, 6, 23, 0.9),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.04);
+}
+
+.dark .glass-panel-hover:hover {
+  border-color: rgba(129, 140, 248, 0.42);
+  box-shadow: 0 28px 68px -30px rgba(34, 211, 238, 0.16),
+    0 0 0 1px rgba(139, 92, 246, 0.22);
+}
+
+.glass-nav {
+  background: rgba(244, 247, 252, 0.86);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.dark .glass-nav {
+  background: rgba(4, 6, 13, 0.84);
+  border-bottom: 1px solid rgba(148, 163, 255, 0.1);
+}
+
+/* Subtle architectural coordinate grid */
+.ambient-grid {
+  background-image: linear-gradient(
+      to right,
+      rgba(56, 189, 248, 0.045) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      rgba(99, 102, 241, 0.045) 1px,
+      transparent 1px
+    );
+  background-size: 64px 64px;
+}
+
+.dark .ambient-grid {
+  background-image: linear-gradient(
+      to right,
+      rgba(34, 211, 238, 0.035) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      rgba(129, 140, 248, 0.035) 1px,
+      transparent 1px
+    );
+}
+
+/* Subtle architectural flow pulse along pipeline arrows */
+@keyframes flowShift {
+  0% {
+    opacity: 0.35;
+    transform: translateY(-2px);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(2px);
+  }
+  100% {
+    opacity: 0.35;
+    transform: translateY(-2px);
+  }
+}
+
+.flow-arrow-animate {
+  animation: flowShift 1.9s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .flow-arrow-animate {
+    animation: none !important;
+  }
+}
+
+/* Accessible focus rings */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #22d3ee;
+  outline-offset: 2px;
+}
+
+/* Print optimization for resume sheet */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+
+  #resume-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+}
